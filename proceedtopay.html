@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Confirm Your Contribution</title>
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      
+      margin: 0;
+      padding: 0;
+    }
+
+    .form-container {
+      max-width: 400px;
+      margin: 50px auto;
+      padding: 20px;
+      background-color: #ffffff;
+      border-radius: 8px;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    }
+
+    .form-header {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .form-header h2 {
+      color: #ff7f50;
+      margin: 0;
+    }
+
+    .form-header p {
+      color: #333;
+      font-size: 14px;
+    }
+
+    .form-group {
+      margin-bottom: 15px;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 5px;
+      color: #ff7f50;
+      font-weight: bold;
+    }
+
+    .form-group input[type="text"],
+    .form-group input[type="email"],
+    .form-group input[type="number"],
+    .form-group input[type="file"] {
+      width: 100%;
+      padding: 10px;
+      border: 2px solid #ff7f50;
+      border-radius: 5px;
+      box-sizing: border-box;
+      font-size: 14px;
+    }
+
+    .form-group input[type="file"] {
+      border: none;
+    }
+
+    .form-group input:focus {
+      border-color: #e06a3b;
+      outline: none;
+    }
+
+    .submit-button {
+      width: 100%;
+      padding: 10px;
+      background-color: #ff7f50;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      font-size: 16px;
+      cursor: pointer;
+      text-transform: uppercase;
+      font-weight: bold;
+    }
+
+    .submit-button:hover {
+      background-color: #e06a3b;
+    }
+
+    .back-button {
+      display: inline-block;
+      margin-bottom: 15px;
+      text-decoration: none;
+      color: #ffffff;
+      background-color: #ff7f50;
+      padding: 10px;
+      border-radius: 50%;
+      font-size: 18px;
+      text-align: center;
+      line-height: 20px;
+      display: inline-block;
+    }
+
+    .back-button:hover {
+      background-color: #e06a3b;
+    }
+
+
+  </style>
+</head>
+<body>
+  <div class="form-container">
+    <a href="donate.html" class="back-button">←</a>
+    <div class="form-header">
+      <h2>🏦 Confirm Your Contribution</h2>
+      <p>Please send the payment screenshot in Watsapp to help us verify your generous donation</p>
+    </div>
+    <form>
+      <div class="form-group">
+        <label for="name">Name:<span>*</span></label>
+        <input type="text" id="name" name="name"  placeholder="Enter your Full Name"  required>
+      </div>
+      
+      <div class="form-group">
+        <label for="contact">Contact No.:<span>*</span></label>
+        <input type="text" id="contact" name="contact"  placeholder="Enter your Contact no." required>
+      </div>
+      <div class="form-group">
+        <label for="panCard" class="form-label">PAN Card</label>
+        <input type="text" class="form-control" id="panCard" placeholder="Enter your PAN">
+        <small class="info-text">Required to claim tax exemption.</small>
+      </div>
+      <div class="form-group">
+        <label for="email">Email Address:<span>*</span></label>
+        <input type="email" id="email" name="email" placeholder="Enter your E-mail" required>
+      </div>
+    
+      <div class="form-group">
+        <input type="checkbox" class="form-check-input" id="whatsappCheck">
+        <label class="form-check-label" for="whatsappCheck">Whatsapp me photos of Annadaan.</label>
+      </div>
+      <button type="submit" class="submit-button">Submit</button>
+      <div class="form-group">
+        <input type="checkbox" class="form-check-input" id="termsCheck" required>
+        <label class="form-check-label" for="termsCheck">I agree to the <a href="#">terms</a> and <a href="#">privacy policy</a>.</label>
+      </div>
+    </form>
+  </div>
+</body>
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    const form = document.querySelector("form");
+
+    form.addEventListener("submit", function (event) {
+        event.preventDefault(); // Prevent actual form submission
+        
+        // Get user input values
+        const name = document.getElementById("name").value;
+
+        if (name.trim() === "") {
+            Swal.fire({
+                title: "Error",
+                text: "Please enter your name.",
+                icon: "warning",
+                confirmButtonText: "OK"
+            });
+            return;
+        }
+
+        Swal.fire({
+            title: "Thank you!",
+            text: `Thank you, ${name}! Your contribution has been received.`,
+            icon: "success",
+            confirmButtonText: "OK"
+        }).then(() => {
+            // Optionally, redirect after submission
+            window.location.href = "donate.html"; // Redirect to home page
+        });
+
+        // Optionally, reset the form after submission
+        form.reset();
+    });
+});
+
+
+
+
+/////////
+
+
+
+
+
+</script>
+</html>
